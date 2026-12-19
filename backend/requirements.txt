@@ -1,0 +1,30 @@
+
+# FastAPI backend
+fastapi>=0.115
+uvicorn[standard]
+pydantic>=2.0
+pydantic-settings
+python-multipart
+python-dotenv
+
+# Database
+sqlalchemy>=2.0
+psycopg[binary]
+alembic
+
+# Data processing and ML
+pandas
+numpy
+openpyxl
+pyarrow
+scikit-learn
+joblib
+
+# Testing
+pytest
+httpx
+
+#RAG
+chromadb
+groq
+tokenizers>=0.13.2,<1.0.0

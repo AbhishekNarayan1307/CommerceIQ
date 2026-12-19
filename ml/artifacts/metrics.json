@@ -1,0 +1,14 @@
+{
+    "segmentation": {
+        "n_clusters": 4,
+        "silhouette_score": 0.33808328263654286,
+        "n_customers": 4334
+    },
+    "forecast_1week": {
+        "cutoff_date": "2011-09-26",
+        "baseline_mae": 35.90488215488215,
+        "baseline_rmse": 120.78280378528927,
+        "rf_mae": 38.5196736822446,
+        "rf_rmse": 112.28565945964841
+    }
+}

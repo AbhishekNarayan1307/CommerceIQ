@@ -1,0 +1,25 @@
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.git/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Local datasets and generated transaction tables
+ml/data/
+ml/artifacts/*.parquet
+backend/storage/chroma/
+
+# Runtime output
+*.log
