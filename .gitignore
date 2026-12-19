@@ -8,6 +8,7 @@ __pycache__/
 # Frontend dependencies and build output
 frontend/node_modules/
 frontend/dist/
+node_modules/
 
 # Local configuration and secrets
 .env
@@ -15,11 +16,12 @@ frontend/dist/
 !.env.example
 backend/.env
 frontend/.env
+.neon
 
 # Local datasets and generated transaction tables
 ml/data/
 ml/artifacts/*.parquet
-backend/storage/chroma/
+backend/storage/
 
 # Runtime output
 *.log
