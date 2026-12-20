@@ -14,10 +14,9 @@ import {
 } from "recharts";
 
 import { Users, Crown, Activity } from "lucide-react";
-
+import { useDataset } from "../contexts/DatasetContext";
 import useFetch from "../hooks/useFetch";
 
-const DATASET_ID = 1;
 
 const SEGMENT_COLORS = [
   "#E2E4E8",
@@ -33,9 +32,11 @@ const currency = new Intl.NumberFormat("en-IN", {
 });
 
 function Segments() {
+  const { activeDatasetId } = useDataset();
   const { data, loading, error } = useFetch(
     "/customers/segments",
-    { dataset_id: DATASET_ID }
+    { dataset_id: activeDatasetId },
+    Boolean(activeDatasetId)
   );
 
   const segments = data?.segments || [];

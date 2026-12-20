@@ -20,8 +20,10 @@ import { Link } from "react-router-dom";
 
 import KpiCard from "../components/KpiCard";
 import useFetch from "../hooks/useFetch";
+import { useDataset } from "../contexts/DatasetContext";
 
-const DATASET_ID = 1;
+
+
 
 const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -30,11 +32,13 @@ const currency = new Intl.NumberFormat("en-IN", {
 });
 
 function Dashboard() {
+  const { activeDatasetId } = useDataset();
   const { data, loading, error } = useFetch(
     "/analytics/overview",
-    { dataset_id: DATASET_ID }
+    { dataset_id: activeDatasetId },
+    Boolean(activeDatasetId)
   );
-
+  
   const health = useFetch("/health");
 
   const stats = [

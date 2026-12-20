@@ -18,13 +18,19 @@ import {
 
 import api from "../api/client";
 
+import { useDataset } from "../contexts/DatasetContext";
+
+
+
+
+
 const currency = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 2
 });
 
 function Forecast() {
+  const { activeDatasetId } = useDataset();
   const [stockCode, setStockCode] = useState("85123A");
-  const [datasetId] = useState(1);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -37,14 +43,17 @@ function Forecast() {
       setError("Please enter a product StockCode.");
       return;
     }
-
+    if (!activeDatasetId) {
+      setError("Please select a dataset first.");
+      return;
+    }
     setLoading(true);
     setError("");
     setResult(null);
 
     try {
       const response = await api.post("/ml/forecast", {
-        dataset_id: datasetId,
+        dataset_id: activeDatasetId,
         stock_code: stockCode.trim(),
         weeks_ahead: 1
       });
@@ -154,7 +163,7 @@ function Forecast() {
         </form>
 
         <p className="mt-4 text-xs text-platinum-muted">
-          Dataset ID: {datasetId} · Forecast horizon: 1 week
+          Dataset ID: {activeDatasetId || "No dataset selected"} · Forecast horizon: 1 week · Forecast horizon: 1 week
         </p>
 
         {error && (

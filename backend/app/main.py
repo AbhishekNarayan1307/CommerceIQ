@@ -19,7 +19,7 @@ from app.routers.products import router as products_router
 from app.routers.chat import router as chat_router
 
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routers.datasets import router as datasets_router
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -52,7 +52,7 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-
+app.include_router(datasets_router, prefix="/api")
 app.include_router(upload_router, prefix="/api")
 app.include_router(analytics_router, prefix="/api")
 app.include_router(customers_router, prefix="/api")
@@ -62,6 +62,8 @@ app.include_router(chat_router, prefix="/api")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
         "http://localhost:5173",
         "http://127.0.0.1:5173",
         "https://commerceiq-m66a.onrender.com"

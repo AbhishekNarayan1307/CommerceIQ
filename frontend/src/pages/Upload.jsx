@@ -2,8 +2,12 @@
 import { useState } from "react";
 import { UploadCloud, FileSpreadsheet, CheckCircle2 } from "lucide-react";
 import api from "../api/client";
+import { useDataset } from "../contexts/DatasetContext";
+
+
 
 function Upload() {
+  const { selectDataset, refreshDatasets } = useDataset();
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -26,7 +30,14 @@ function Upload() {
 
     try {
       const response = await api.post("/upload", formData);
+
       setResult(response.data);
+
+      // Make the newly uploaded dataset active
+      selectDataset(response.data.dataset_id);
+
+      // Refresh the available dataset list
+      await refreshDatasets();
     } catch (err) {
     console.error("Upload error:", err);
 

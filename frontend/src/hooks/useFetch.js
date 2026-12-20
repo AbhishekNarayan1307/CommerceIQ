@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import api from "../api/client";
 
-function useFetch(url, params = {}) {
+function useFetch(url, params = {}, enabled = true) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -10,6 +10,12 @@ function useFetch(url, params = {}) {
   const paramsKey = JSON.stringify(params);
 
   useEffect(() => {
+    if (!enabled) {
+      setData(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
     const controller = new AbortController();
 
     const fetchData = async () => {
@@ -41,7 +47,7 @@ function useFetch(url, params = {}) {
     fetchData();
 
     return () => controller.abort();
-  }, [url, paramsKey]);
+  }, [url, paramsKey, enabled]);
 
   return { data, loading, error };
 }

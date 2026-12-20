@@ -13,7 +13,7 @@ import Segments from "./pages/Segments";
 import Forecast from "./pages/Forecast";
 import Assistant from "./pages/Assistant";
 
-
+import { DatasetProvider } from "./contexts/DatasetContext";
 
 
 
@@ -41,6 +41,7 @@ function Placeholder({ title }) {
 
 function App() {
   return (
+  <DatasetProvider>
     <BrowserRouter>
       <div className="min-h-screen bg-obsidian text-platinum-light">
         <Sidebar />
@@ -48,20 +49,17 @@ function App() {
         <main className="min-h-screen p-5 lg:ml-64 lg:p-10">
           <Routes>
             <Route path="/" element={<Dashboard />} />
-
             <Route path="/upload" element={<Upload />} />
-
             <Route path="/segments" element={<Segments />} />
             <Route path="/forecast" element={<Forecast />} />
-
             <Route path="/assistant" element={<Assistant />} />
-
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </div>
     </BrowserRouter>
-  );
+  </DatasetProvider>
+);
 }
 
 export default App;

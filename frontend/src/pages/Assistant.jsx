@@ -15,12 +15,12 @@ import api from "../api/client";
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { useDataset } from "../contexts/DatasetContext";
 
 
 
 
 
-const DATASET_ID = 1;
 
 const suggestions = [
   "What is our total revenue?",
@@ -30,6 +30,8 @@ const suggestions = [
 ];
 
 function Assistant() {
+  
+  const { activeDatasetId } = useDataset();
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -37,6 +39,12 @@ function Assistant() {
 
   const messagesEndRef = useRef(null);
 
+
+  useEffect(() => {
+    setMessages([]);
+    setError("");
+    setQuestion("");
+  }, [activeDatasetId]);
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth"
@@ -52,6 +60,11 @@ function Assistant() {
 
     if (!userQuestion || loading) return;
 
+    if (!activeDatasetId) {
+      setError("Please select a dataset before asking a question.");
+      return;
+    }
+
     setQuestion("");
     setError("");
     setLoading(true);
@@ -66,7 +79,7 @@ function Assistant() {
 
     try {
       const response = await api.post("/chat", {
-        dataset_id: DATASET_ID,
+        dataset_id: Number(activeDatasetId),
         question: userQuestion
       });
 
