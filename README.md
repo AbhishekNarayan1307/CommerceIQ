@@ -227,15 +227,27 @@ PostgreSQL credentials, database name, and host are currently configured directl
 
 ## Screenshots
 
-No project screenshots are included in the repository. Add real captures later and update these relative links:
+The screenshots below show the main CommerceIQ workflows using the sample retail dataset.
 
-| View | Screenshot |
-| --- | --- |
-| Dashboard | `docs/screenshots/dashboard.png` (add capture) |
-| Customer segmentation | `docs/screenshots/segments.png` (add capture) |
-| Forecasting | `docs/screenshots/forecast.png` (add capture) |
-| Dataset upload | `docs/screenshots/datasets.png` (add capture) |
-| Assistant | `docs/screenshots/assistant.png` (add capture) |
+**Dashboard overview** — revenue, order and customer KPIs, plus monthly sales trends.
+
+![CommerceIQ dashboard overview](docs/screenshots/dashboard.png)
+
+**Customer segmentation** — RFM segment distribution, value comparison and customer metrics.
+
+![CommerceIQ customer segmentation](docs/screenshots/segments.png)
+
+**Weekly demand forecasting** — a product-level forecast alongside recent demand history.
+
+![CommerceIQ weekly demand forecast](docs/screenshots/forecast.png)
+
+**Dataset upload** — upload and process a retail spreadsheet, with a summary of the result.
+
+![CommerceIQ dataset upload and processing](docs/screenshots/datasets.png)
+
+**AI assistant** — ask dataset questions and retail strategy questions in one interface.
+
+![CommerceIQ AI assistant](docs/screenshots/assistant.png)
 
 ## Troubleshooting
 
