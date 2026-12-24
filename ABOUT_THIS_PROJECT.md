@@ -1,4 +1,4 @@
-# CommerceIQ — Interview Notes
+# CommerceIQ — About
 
 ## 1. Project in 60 seconds
 
@@ -88,7 +88,7 @@ Unavailable or unverified: forecasting split row counts; per-product metrics; cl
 | RAG updates and persistence | Source chunks are removed before re-ingestion; content-derived deterministic IDs are upserted to persistent Chroma. | There is no exposed ingestion API; ingestion is a backend script. |
 | Frontend/API integration | Axios uses the Vite build-time `VITE_API_BASE_URL`; Compose passes the API URL during image build. | Changing it requires rebuilding the frontend image. |
 
-## 7. Interview questions to prepare
+## 7. FAQs
 
 1. **Why use K-Means for customer segmentation?** — It partitions numeric scaled RFM vectors; explain simplicity and interpretability, then acknowledge fixed `k`, outlier sensitivity, and distribution assumptions.
 2. **What does silhouette score measure?** — For each point, compares within-cluster distance with nearest alternative-cluster distance; values near 1 indicate clearer separation, around 0 overlap, below 0 possible misassignment.
